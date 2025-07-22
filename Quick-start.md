@@ -108,7 +108,7 @@ sudo ./cloud-hypervisor \
     --disk vhost_user=true,socket=vhost.sock,num_queues=4,queue_size=64 \
     --cpus boot=4 \
     --memory size=1G,hugepages=on,shared=true \
-    --net       "tap=,mac=12:34:56:78:90:ab" \
+    --net "tap=,mac=,ip=,mask=" \
     --serial tty \
     --console off
 ```
