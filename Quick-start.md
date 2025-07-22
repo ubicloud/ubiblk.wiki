@@ -96,3 +96,38 @@ This will:
 - Create a copy-on-write disk, with CoW metadata in `disk.metadata`, disk data in `disk.raw`, and `noble-server-cloudimg-amd64.raw` as the base image for CoW.
 - Expose the disk using the vhost-user-blk protocol via `vhost.sock`. This will be used by Cloud-Hypervisor to connect to the disk.
 
+### Start Cloud-Hypervisor
+
+In a separate window and in the same directory as you started Ubiblk.
+
+Download cloud-hypervisor:
+
+```
+$ wget https://github.com/cloud-hypervisor/cloud-hypervisor/releases/download/v35.0/cloud-hypervisor
+$ chmod a+x cloud-hypervisor
+```
+
+Download the firmware:
+
+```
+$ wget https://github.com/ubicloud/build-edk2-firmware/releases/download/edk2-stable202408-x64/CLOUDHV-x64.fd
+```
+
+Start the VM:
+
+```
+sudo ./cloud-hypervisor \
+    --kernel ./CLOUDHV-x64.fd \
+    --disk path=cloudinit.iso \
+    --cmdline "console=ttyS0 \
+             root=/dev/vda rw \
+             systemd.mask=systemd-networkd-wait-online.service \
+             systemd.mask=NetworkManager-wait-online.service" \
+    --disk vhost_user=true,socket=vhost.sock,num_queues=4,queue_size=64 \
+    --cpus boot=4 \
+    --memory size=1G,hugepages=on,shared=true \
+    --serial tty \
+    --console off
+```
+
+Login with username `cloud`, password `cloud123`.
