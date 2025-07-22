@@ -72,9 +72,27 @@ $ touch disk.metadata
 $ truncate --size 8M disk.metadata
 ```
 
+Increase Rust log level to see more info in the following commands:
+
+```
+$ export RUST_LOG=debug
+```
+
 Initialize metadata:
 
 ```
-$ export RUST_LOG=info
 $ ~/projects/ubiblk/target/release/init-metadata --config ubiblk-config.yaml
 ```
+
+Start ubiblk:
+
+```
+$ ~/projects/ubiblk/target/release/vhost-backend --config ubiblk-config.yaml
+
+```
+
+This will:
+
+- Create a copy-on-write disk, with CoW metadata in `disk.metadata`, disk data in `disk.raw`, and `noble-server-cloudimg-amd64.raw` as the base image for CoW.
+- Expose the disk using the vhost-user-blk protocol via `vhost.sock`. This will be used by Cloud-Hypervisor to connect to the disk.
+
