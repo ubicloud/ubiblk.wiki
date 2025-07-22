@@ -1,3 +1,5 @@
+### Boot Image & Cloudinit Setup
+
 Install tools:
 
 ```
@@ -43,3 +45,36 @@ Create `cloudinit.iso`:
 cloud-localds cloudinit.iso user-data
 ```
 
+### Ubiblk backend setup
+
+Create `ubiblk-config.yaml` with following contents:
+
+```
+path: "disk.raw"
+metadata_path: "disk.metadata"
+image_path: "noble-server-cloudimg-amd64.raw"
+socket: "vhost.sock"
+num_queues: 4
+queue_size: 256
+seg_size_max: 4096
+seg_count_max: 1
+poll_queue_timeout_us: 500
+device_id: "vm123456"
+direct_io: true
+```
+
+Create `disk.raw` and `disk.metadata`:
+
+```
+$ touch disk.raw
+$ truncate --size 4G disk.raw
+$ touch disk.metadata
+$ truncate --size 8M disk.metadata
+```
+
+Initialize metadata:
+
+```
+$ export RUST_LOG=info
+$ ~/projects/ubiblk/target/release/init-metadata --config ubiblk-config.yaml
+```
