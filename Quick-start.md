@@ -104,7 +104,7 @@ Start the VM:
 ```
 sudo ./cloud-hypervisor \
     --kernel ./CLOUDHV-x64.fd \
-    --disk path=cloudinit.iso \
+    --disk path=cloudinit.img \
     --disk vhost_user=true,socket=vhost.sock,num_queues=4,queue_size=64 \
     --cpus boot=4 \
     --memory size=1G,hugepages=on,shared=true \
@@ -114,3 +114,5 @@ sudo ./cloud-hypervisor \
 ```
 
 Login with username `cloud`, password `cloud123`.
+
+When done, do `sudo shutdown now` inside the VM.
