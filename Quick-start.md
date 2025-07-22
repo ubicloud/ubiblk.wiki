@@ -3,6 +3,7 @@ Install tools:
 ```
 $ sudo apt update
 $ sudo apt install qemu-utils
+$ sudo apt-get install cloud-image-utils
 ```
 
 Download and convert Ubuntu image:
@@ -15,3 +16,24 @@ $ qemu-img convert -p \
   noble-server-cloudimg-amd64.img \
   noble-server-cloudimg-amd64.raw
 ```
+
+Create `user-data` with the following contents:
+
+```
+#cloud-config
+users:
+  - name: cloud
+    passwd: $6$7125787751a8d18a$sHwGySomUA1PawiNFWVCKYQN.Ec.Wzz0JtPPL1MvzFrkwmop2dq7.4CYf03A5oemPQ4pOFCCrtCelvFBEle/K.
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: False
+    inactive: False
+    shell: /bin/bash
+
+ssh_pwauth: True
+
+datasource_list: [ NoCloud ]
+runcmd:
+  - systemctl mask systemd-networkd-wait-online.service
+  - systemctl mask NetworkManager-wait-online.service
+```
+
