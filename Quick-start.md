@@ -37,3 +37,9 @@ runcmd:
   - systemctl mask NetworkManager-wait-online.service
 ```
 
+Create `cloudinit.iso`:
+
+```
+cloud-localds cloudinit.iso user-data
+```
+
