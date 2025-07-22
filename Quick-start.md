@@ -5,7 +5,6 @@ Install tools:
 ```
 $ sudo apt update
 $ sudo apt install qemu-utils
-$ sudo apt-get install cloud-image-utils
 ```
 
 Download and convert Ubuntu image:
@@ -19,30 +18,17 @@ $ qemu-img convert -p \
   noble-server-cloudimg-amd64.raw
 ```
 
-Create `user-data` with the following contents:
+Create `cloudinit.iso:
 
 ```
-#cloud-config
-users:
-  - name: cloud
-    passwd: $6$7125787751a8d18a$sHwGySomUA1PawiNFWVCKYQN.Ec.Wzz0JtPPL1MvzFrkwmop2dq7.4CYf03A5oemPQ4pOFCCrtCelvFBEle/K.
-    sudo: ALL=(ALL) NOPASSWD:ALL
-    lock_passwd: False
-    inactive: False
-    shell: /bin/bash
+$ wget https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/refs/heads/main/test_data/cloud-init/ubuntu/local/network-config
+$ wget https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/refs/heads/main/test_data/cloud-init/ubuntu/local/meta-data
+$ wget https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/refs/heads/main/test_data/cloud-init/ubuntu/local/user-data
 
-ssh_pwauth: True
-
-datasource_list: [ NoCloud ]
-runcmd:
-  - systemctl mask systemd-networkd-wait-online.service
-  - systemctl mask NetworkManager-wait-online.service
-```
-
-Create `cloudinit.iso`:
-
-```
-cloud-localds cloudinit.iso user-data
+$ mkdosfs -n CIDATA -C cloudinit.img 8192
+$ mcopy -oi cloudinit.img -s ./user-data ::
+$ mcopy -oi cloudinit.img -s ./network-config ::
+$ mcopy -oi cloudinit.img -s ./meta-data ::
 ```
 
 ### Ubiblk backend setup
@@ -119,13 +105,10 @@ Start the VM:
 sudo ./cloud-hypervisor \
     --kernel ./CLOUDHV-x64.fd \
     --disk path=cloudinit.iso \
-    --cmdline "console=ttyS0 \
-             root=/dev/vda rw \
-             systemd.mask=systemd-networkd-wait-online.service \
-             systemd.mask=NetworkManager-wait-online.service" \
     --disk vhost_user=true,socket=vhost.sock,num_queues=4,queue_size=64 \
     --cpus boot=4 \
     --memory size=1G,hugepages=on,shared=true \
+    --net       "tap=,mac=12:34:56:78:90:ab" \
     --serial tty \
     --console off
 ```
