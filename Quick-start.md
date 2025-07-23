@@ -18,7 +18,7 @@ $ qemu-img convert -p \
   noble-server-cloudimg-amd64.raw
 ```
 
-Create `cloudinit.iso:
+Create `cloudinit.iso`:
 
 ```
 $ wget https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/refs/heads/main/test_data/cloud-init/ubuntu/local/network-config
