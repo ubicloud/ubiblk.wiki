@@ -3,8 +3,8 @@ Create the config file `ubiblk-config-data.yaml`:
 ```
 path: "disk-data.raw"
 metadata_path: "disk-data.metadata"
-socket: "vhost.sock"
-queue_size: 256
+socket: "vhost-data.sock"
+queue_size: 32
 seg_size_max: 4096
 seg_count_max: 1
 poll_queue_timeout_us: 500
