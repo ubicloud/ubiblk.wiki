@@ -105,8 +105,8 @@ Start the VM:
 sudo ./cloud-hypervisor \
     --kernel ./CLOUDHV-x64.fd \
     --disk path=cloudinit.img \
-    --disk vhost_user=true,socket=vhost.sock,num_queues=4,queue_size=64 \
-    --cpus boot=4 \
+    --disk vhost_user=true,socket=vhost.sock,num_queues=2,queue_size=64 \
+    --cpus boot=2 \
     --memory size=1G,hugepages=on,shared=true \
     --net "tap=,mac=,ip=,mask=" \
     --serial tty \
