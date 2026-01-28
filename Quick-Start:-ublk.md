@@ -41,3 +41,18 @@ $ mkdir mnt
 $ sudo mount /dev/ublkb4 mnt
 ```
 
+### Checking ublk support
+
+To check if your kernel supports ublk, run:
+
+```bash
+grep CONFIG_BLK_DEV_UBLK  /boot/config-$(uname -r)
+```
+
+If the output is `CONFIG_BLK_DEV_UBLK=y`, then ublk support is built into the
+kernel. If it is `CONFIG_BLK_DEV_UBLK=m`, then ublk is built as a module and you
+need to load it with:
+
+```bash
+sudo modprobe ublk_drv
+```
