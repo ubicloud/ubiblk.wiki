@@ -59,5 +59,12 @@ sudo modprobe ublk_drv
 
 ### fio results
 
-* 4k rand read benchmark: 57.8MiB/s
-* 4k rand write benchmark: 153MiB/s 
+Sync implementation:
+
+* 4k rand read: 57.8MiB/s
+* 4k rand write: 153MiB/s 
+
+Async implementation:
+
+* 4k rand read: 445MiB/s
+* 4k rand write: 591MiB/s
