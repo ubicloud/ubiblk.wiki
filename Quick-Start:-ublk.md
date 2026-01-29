@@ -56,3 +56,8 @@ need to load it with:
 ```bash
 sudo modprobe ublk_drv
 ```
+
+### fio results
+
+* 4k rand read benchmark: 57.8MiB/s
+* 4k rand write benchmark: 153MiB/s 
