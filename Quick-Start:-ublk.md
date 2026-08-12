@@ -110,7 +110,7 @@ truncate -s 8M metadata
 vi disk.conf
 ```
 
-Put the following in `disk.conf`:
+Put the following in `disk.conf` (replace the IP in `stripe_source.address` with source VM's IP):
 
 ```
 [device]
